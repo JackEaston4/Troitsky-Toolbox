@@ -1,0 +1,32 @@
+name: .NET Test Suite
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj
+
+      - name: Build test project and referenced projects
+        run: dotnet build test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-restore
+
+      - name: Run all tests
+        run: dotnet test test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-build --verbosity normal

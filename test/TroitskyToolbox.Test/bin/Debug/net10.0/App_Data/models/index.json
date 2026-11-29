@@ -1,0 +1,28 @@
+[
+  {
+    "Id": "1dd372c5-2d10-4b33-a4b8-052cca924e52",
+    "FileName": "chassis.stp",
+    "SizeBytes": 138237,
+    "Sha256": "86dc46e039a53cdc0fe1eae5d59eafe47adea577e5bffe5dfac67562f28e323e",
+    "UploadedAt": "2026-11-25T17:51:04.7055691+00:00",
+    "Inspection": {
+      "FileName": "chassis.stp",
+      "SizeBytes": 138237,
+      "ProductName": "chassis",
+      "OriginatingSystem": "Autodesk Inventor 2026",
+      "Schema": null,
+      "LengthUnit": "millimetre",
+      "DensityGPerCm3": 1,
+      "EntityCount": 3004,
+      "SolidCount": 1,
+      "FaceCount": 92,
+      "SurfaceTypes": {
+        "PLANE": 49,
+        "CYLINDRICAL_SURFACE": 33,
+        "SPHERICAL_SURFACE": 4,
+        "CONICAL_SURFACE": 4,
+        "B_SPLINE_SURFACE_WITH_KNOTS": 2
+      }
+    }
+  }
+]
