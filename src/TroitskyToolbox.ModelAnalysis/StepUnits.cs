@@ -7,9 +7,20 @@ public static class StepUnits
 
     private static readonly Dictionary<string, double> SiPrefix = new()
     {
-        ["EXA"] = 1e18, ["PETA"] = 1e15, ["TERA"] = 1e12, ["GIGA"] = 1e9, ["MEGA"] = 1e6,
-        ["KILO"] = 1e3, ["HECTO"] = 1e2, ["DECA"] = 1e1, ["DECI"] = 1e-1, ["CENTI"] = 1e-2,
-        ["MILLI"] = 1e-3, ["MICRO"] = 1e-6, ["NANO"] = 1e-9, ["PICO"] = 1e-12,
+        ["EXA"] = 1e18,
+        ["PETA"] = 1e15,
+        ["TERA"] = 1e12,
+        ["GIGA"] = 1e9,
+        ["MEGA"] = 1e6,
+        ["KILO"] = 1e3,
+        ["HECTO"] = 1e2,
+        ["DECA"] = 1e1,
+        ["DECI"] = 1e-1,
+        ["CENTI"] = 1e-2,
+        ["MILLI"] = 1e-3,
+        ["MICRO"] = 1e-6,
+        ["NANO"] = 1e-9,
+        ["PICO"] = 1e-12,
     };
 
     /// <summary>
@@ -24,7 +35,7 @@ public static class StepUnits
     public static string? GeometryLengthUnit(StepDocument doc)
     {
         StepEntity? context = GeometryContext(doc);
-        var units = (IReadOnlyList<object?>?) context?.Part("GLOBAL_UNIT_ASSIGNED_CONTEXT")?.Args.ElementAtOrDefault(0);
+        var units = (IReadOnlyList<object?>?)context?.Part("GLOBAL_UNIT_ASSIGNED_CONTEXT")?.Args.ElementAtOrDefault(0);
         StepEntity? length = units?.Select(doc.Get).FirstOrDefault(u => u is not null && u.Is("LENGTH_UNIT"));
         if (length is null) return null;
 
@@ -35,7 +46,7 @@ public static class StepUnits
             var prefix = (siUnit.Args.ElementAtOrDefault(0) as StepUnitEnum?)?.Value;
             return (prefix?.ToLowerInvariant()) + "metre";
         }
-        return (string?) length.Part("CONVERSION_BASED_UNIT")?.Args.ElementAtOrDefault(0);
+        return (string?)length.Part("CONVERSION_BASED_UNIT")?.Args.ElementAtOrDefault(0);
     }
 
     /// <summary>
@@ -54,7 +65,7 @@ public static class StepUnits
             }
 
             double? value = MeasureValue(item.Args.ElementAtOrDefault(1));
-            StepEntity? unit = doc.Get(item.Args.ElementAtOrDefault(2)) ?? 
+            StepEntity? unit = doc.Get(item.Args.ElementAtOrDefault(2)) ??
                 doc.Get(e.Part("MEASURE_WITH_UNIT")?.Args.ElementAtOrDefault(1));
             if (value is null || unit?.Part("DERIVED_UNIT") is not { } derived) continue;
 
@@ -70,10 +81,10 @@ public static class StepUnits
                 double f = resolution.Item2;
                 if (dim == Dim.Mass) massExp += exp;
                 else if (dim == Dim.Length) lengthExp += exp;
-                else 
+                else
                 {
                     ok = false;
-                    break; 
+                    break;
                 }
                 factor *= Math.Pow(f, exp);
             }

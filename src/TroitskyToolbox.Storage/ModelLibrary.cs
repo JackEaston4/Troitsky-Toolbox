@@ -118,7 +118,7 @@ public sealed class ModelLibrary(
         return Task.FromResult<IReadOnlyList<StoredModel>>(
             _models.OrderBy(m => m.FileName, StringComparer.OrdinalIgnoreCase).ToList());
     }
-        
+
 
     /// <summary>
     /// Get the model, or null
