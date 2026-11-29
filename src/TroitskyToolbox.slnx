@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj" Id="4442ef42-b878-4db2-8d0c-38561c4dc654" />
   <Project Path="TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj" />
   <Project Path="TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj" />
   <Project Path="TroitskyToolbox.Web/TroitskyToolbox.Web.csproj" />

@@ -1,4 +1,4 @@
-name: .NET format
+name: .NET Test Suite
 
 on:
   push:
@@ -6,18 +6,27 @@ on:
   pull_request:
     branches: [ "main" ]
 
-jobs:
-  dotnet-format:
+permissions:
+  contents: read
 
+jobs:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: 8.0.x
-    - name: Restore dependencies
-      run: dotnet restore
-    - name: Format
-      run: dotnet format --verify-no-changes --verbosity diagnostic
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj
+
+      - name: Build test project and referenced projects
+        run: dotnet build test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-restore
+
+      - name: Run all tests
+        run: dotnet test test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-build --verbosity normal
