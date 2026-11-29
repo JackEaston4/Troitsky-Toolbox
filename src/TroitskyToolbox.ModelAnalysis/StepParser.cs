@@ -48,14 +48,14 @@ public static class StepParser
 
     public static StepDocument Parse(string text, CancellationToken ct = default)
     {
-       
+
         List<string> statements = SplitStatements(StripComments(text), ct);
 
         IReadOnlyList<object?> fileName = [];
         IReadOnlyList<object?> fileSchema = [];
         var entities = new Dictionary<int, StepEntity>();
         var section = StepSection.None;
-        
+
 
         foreach (string stmt in statements)
         {
@@ -87,13 +87,13 @@ public static class StepParser
                 {
                     throw new StepFormatException($"Malformed entity instance: '{Truncate(s)}'");
                 }
-                    
+
 
                 if (!int.TryParse(s.AsSpan(1, eqIdx - 1).Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var entityId))
                 {
                     throw new StepFormatException($"Malformed entity id: '{Truncate(s)}'");
                 }
-                    
+
                 var reader = new Reader(s[(eqIdx + 1)..]);
                 List<StepTyped> parts = reader.PeekChar() == '(' ? reader.ReadComplex() : [reader.ReadTyped()];
                 entities[entityId] = new StepEntity(entityId, parts);
@@ -104,7 +104,7 @@ public static class StepParser
         {
             throw new StepFormatException($"The file ends before {StepCloserDisplay}; it may be truncated.");
         }
-            
+
 
         return new StepDocument { FileName = fileName, FileSchema = fileSchema, Entities = entities };
     }
@@ -166,7 +166,7 @@ public static class StepParser
         {
             throw new StepFormatException("The file ends in the middle of a statement (it may be truncated).");
         }
-            
+
         return result;
     }
 
@@ -245,7 +245,7 @@ public static class StepParser
                         while (_pos < s.Length && char.IsAsciiDigit(s[_pos])) _pos++;
                         return new StepRef(int.Parse(s.AsSpan(start, _pos - start), CultureInfo.InvariantCulture));
                     }
-                    
+
                 case '.':
                     {
                         int end = s.IndexOf('.', _pos + 1);
@@ -253,7 +253,7 @@ public static class StepParser
                         string v = s[(_pos + 1)..end];
                         _pos = end + 1;
                         return new StepUnitEnum(v);
-                    } 
+                    }
                 case '"':
                     {
                         int end = s.IndexOf('"', _pos + 1);
@@ -262,7 +262,7 @@ public static class StepParser
                         _pos = end + 1;
                         return v;
                     }
-                    
+
             }
             if (char.IsAsciiLetter(c) || c == '_') return ReadTyped();
             return ReadNumber();
@@ -278,7 +278,7 @@ public static class StepParser
                 if (c == '\'')
                 {
                     if (_pos < s.Length && s[_pos] == '\'')
-                    { 
+                    {
                         sb.Append('\'');
                         _pos++;
                     }
@@ -299,7 +299,7 @@ public static class StepParser
             if (!double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out var d))
             {
                 ThrowStepError($"Invalid number '{token}'");
-            }  
+            }
             return d;
         }
 
@@ -328,7 +328,7 @@ public static class StepParser
         {
             throw new($"{msg} at position {_pos} in '{Truncate(s)}'");
         }
-            
+
 
 
     }

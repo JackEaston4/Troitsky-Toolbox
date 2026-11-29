@@ -18,7 +18,7 @@ public sealed class ModelImport(IStepParser parser) : IModelImport
                 $"'{fileName}' is not a STEP file. Only .stp and .step files are accepted.");
 
         if (content.LongLength > maxBytes)
-            
+
             return Fail(StepErrorKind.TooLarge,
                 $"'{fileName}' is larger than the {maxBytes / BytesPerMegabyte} MB limit.");
 

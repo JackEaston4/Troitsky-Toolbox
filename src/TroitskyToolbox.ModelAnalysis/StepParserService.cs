@@ -53,7 +53,7 @@ public sealed class StepParserService : IStepParser
             return Fail(StepErrorKind.NotStep,
                 $"'{fileName}' is not a STEP file: it does not start with the '{StepOpenerDisplayed} header.");
         }
-            
+
 
         StepDocument doc;
         try
@@ -72,7 +72,7 @@ public sealed class StepParserService : IStepParser
         {
             return Fail(StepErrorKind.NoGeometry, $"'{fileName}' contains no readable geometry (no solids or faces).");
         }
-            
+
 
         var surfaceTypes = faces
             .Select(f => doc.Get(f.Parts[0].Args.ElementAtOrDefault(2)))
@@ -105,7 +105,7 @@ public sealed class StepParserService : IStepParser
     /// <returns>The found operating system</returns>
     private static string? GetOperatingSystem(StepDocument doc)
     {
-        var osVal = (string?) doc.FileName.ElementAtOrDefault(StepFileNameOsIdx);
+        var osVal = (string?)doc.FileName.ElementAtOrDefault(StepFileNameOsIdx);
         return osVal is not null ? osVal : null;
     }
 
@@ -139,5 +139,5 @@ public sealed class StepParserService : IStepParser
     {
         return new StepInspectionResult.Failure(new StepError(kind, message));
     }
-        
+
 }
