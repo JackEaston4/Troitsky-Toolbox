@@ -1,6 +1,9 @@
 Coding style
 
+Follow C# coding style:
+[https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions].
 
+If any contradictions between C# style and the instructions below, the latter take precedence.
 
 1. Only use var when obvious (e.g. literal, new, base.TryParse). The type must be obvious from the RHS to use var.
 2. Do not use var within foreach. Use it with ordinary for (i = 0)
