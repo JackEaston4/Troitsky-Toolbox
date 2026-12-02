@@ -25,8 +25,11 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj
 
+      - name: Check code formatting and style
+        run: dotnet format test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --verify-no-changes --no-restore
+
       - name: Build test project and referenced projects
-        run: dotnet build test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-restore
+        run: dotnet build test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-restore --warnaserror
 
       - name: Run all tests
         run: dotnet test test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj --configuration Release --no-build --verbosity normal
