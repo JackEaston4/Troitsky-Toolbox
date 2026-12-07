@@ -16,6 +16,8 @@
 //         message?,                                                 // when !ok
 //       })
 
+const BPerMb = 1024 * 1024;
+
 export function upload(inputEl, dotnet, maxUploadBytes) {
     const file = inputEl.files && inputEl.files[0];
     inputEl.value = '';
@@ -24,7 +26,7 @@ export function upload(inputEl, dotnet, maxUploadBytes) {
     // Pre-check client-side: a body over MaxUploadBytes is rejected by Kestrel before the
     // endpoint even runs, so the 413 response may have no JSON body to read a message from.
     if (maxUploadBytes && file.size > maxUploadBytes) {
-        const limitMb = Math.floor(maxUploadBytes / (1024 * 1024));
+        const limitMb = Math.floor(maxUploadBytes / BPerMb);
         report(dotnet, { ok: false, message: `The file is larger than the ${limitMb} MB limit.` });
         return;
     }
@@ -52,7 +54,7 @@ export function upload(inputEl, dotnet, maxUploadBytes) {
                 alreadyStored: body.alreadyStored === true,
             });
         } else {
-            const limitMb = Math.floor(maxUploadBytes / (1024 * 1024));
+            const limitMb = Math.floor(maxUploadBytes / BPerMb);
             const fallback = xhr.status === 413
                 ? `The file is larger than the ${limitMb} MB limit.`
                 : `Upload failed (HTTP ${xhr.status}).`;

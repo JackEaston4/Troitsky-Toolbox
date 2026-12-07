@@ -326,7 +326,7 @@ public static class StepParser
         [DoesNotReturn]
         private void ThrowStepError(string msg)
         {
-            throw new($"{msg} at position {_pos} in '{Truncate(s)}'");
+            throw new StepFormatException($"{msg} at position {_pos} in '{Truncate(s)}'");
         }
 
 

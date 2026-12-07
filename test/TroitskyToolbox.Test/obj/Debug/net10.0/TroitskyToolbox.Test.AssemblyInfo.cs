@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TroitskyToolbox.Test")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ed6debd77c118fbe394db0db79a63bde12d040d6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b033582cb0581b1da6f043154ae69808ac635b3")]
 [assembly: System.Reflection.AssemblyProductAttribute("TroitskyToolbox.Test")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TroitskyToolbox.Test")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

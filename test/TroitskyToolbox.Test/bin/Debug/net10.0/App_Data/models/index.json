@@ -24,5 +24,27 @@
         "B_SPLINE_SURFACE_WITH_KNOTS": 2
       }
     }
+  },
+  {
+    "Id": "99082007-3acf-4aab-8b4c-87f0073479bc",
+    "FileName": "Block.step",
+    "SizeBytes": 13098,
+    "Sha256": "4f52d946d09f1f0e6ff2bc2040bd04f6396241060ff64d00e194c3a47f080a83",
+    "UploadedAt": "2026-12-02T18:38:39.7825031+00:00",
+    "Inspection": {
+      "FileName": "Block.step",
+      "SizeBytes": 13098,
+      "ProductName": "Block",
+      "OriginatingSystem": "Innerscene 3D Viewer",
+      "Schema": null,
+      "LengthUnit": "millimetre",
+      "DensityGPerCm3": null,
+      "EntityCount": 316,
+      "SolidCount": 1,
+      "FaceCount": 38,
+      "SurfaceTypes": {
+        "PLANE": 38
+      }
+    }
   }
 ]

@@ -4,7 +4,7 @@ using TroitskyToolbox.Web;
 using TroitskyToolbox.Web.Components;
 using TroitskyToolbox.Web.Endpoints;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
@@ -15,7 +15,7 @@ builder.Services.AddOptions<ModelAnalysisOptions>()
     .Bind(modelSection)
     .ValidateDataAnnotations()
     .ValidateOnStart();
-var modelOptions = modelSection.Get<ModelAnalysisOptions>() ?? new ModelAnalysisOptions();
+ModelAnalysisOptions modelOptions = modelSection.Get<ModelAnalysisOptions>() ?? new ModelAnalysisOptions();
 builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = checked(modelOptions.MaxUploadBytes + 1024));
 
 // M18 STEP parsing, M7 model import validation (FR-MA-1, NFR-MA-1).
