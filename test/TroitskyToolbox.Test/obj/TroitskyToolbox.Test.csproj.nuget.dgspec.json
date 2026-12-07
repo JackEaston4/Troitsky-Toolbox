@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\test\\TroitskyToolbox.Test\\TroitskyToolbox.Test.csproj": {}
+    "/Users/mason/Capstone/Troitsky-Toolbox/test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj": {}
   },
   "projects": {
-    "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj": {
+    "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj",
+        "projectUniqueName": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj",
         "projectName": "TroitskyToolbox.ModelAnalysis",
-        "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj",
-        "packagesPath": "C:\\Users\\cherm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\obj\\",
+        "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj",
+        "packagesPath": "/Users/mason/.nuget/packages/",
+        "outputPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\cherm\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/mason/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -45,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -67,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -345,28 +339,22 @@
         }
       }
     },
-    "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj": {
+    "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj",
+        "projectUniqueName": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj",
         "projectName": "TroitskyToolbox.Storage",
-        "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj",
-        "packagesPath": "C:\\Users\\cherm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\obj\\",
+        "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj",
+        "packagesPath": "/Users/mason/.nuget/packages/",
+        "outputPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\cherm\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/mason/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -374,8 +362,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj"
               }
             }
           }
@@ -390,7 +378,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -412,7 +400,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -690,28 +678,22 @@
         }
       }
     },
-    "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\TroitskyToolbox.Web.csproj": {
+    "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/TroitskyToolbox.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\TroitskyToolbox.Web.csproj",
+        "projectUniqueName": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/TroitskyToolbox.Web.csproj",
         "projectName": "TroitskyToolbox.Web",
-        "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\TroitskyToolbox.Web.csproj",
-        "packagesPath": "C:\\Users\\cherm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\obj\\",
+        "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/TroitskyToolbox.Web.csproj",
+        "packagesPath": "/Users/mason/.nuget/packages/",
+        "outputPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\cherm\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/mason/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -719,11 +701,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj"
               },
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj"
               }
             }
           }
@@ -738,7 +720,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -748,7 +730,7 @@
             "Microsoft.AspNetCore.App.Internal.Assets": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.14, )",
               "autoReferenced": true
             }
           },
@@ -771,7 +753,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -1189,28 +1171,22 @@
         }
       }
     },
-    "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\test\\TroitskyToolbox.Test\\TroitskyToolbox.Test.csproj": {
+    "/Users/mason/Capstone/Troitsky-Toolbox/test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\test\\TroitskyToolbox.Test\\TroitskyToolbox.Test.csproj",
+        "projectUniqueName": "/Users/mason/Capstone/Troitsky-Toolbox/test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj",
         "projectName": "TroitskyToolbox.Test",
-        "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\test\\TroitskyToolbox.Test\\TroitskyToolbox.Test.csproj",
-        "packagesPath": "C:\\Users\\cherm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\test\\TroitskyToolbox.Test\\obj\\",
+        "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/test/TroitskyToolbox.Test/TroitskyToolbox.Test.csproj",
+        "packagesPath": "/Users/mason/.nuget/packages/",
+        "outputPath": "/Users/mason/Capstone/Troitsky-Toolbox/test/TroitskyToolbox.Test/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\cherm\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/mason/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1218,14 +1194,14 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.ModelAnalysis\\TroitskyToolbox.ModelAnalysis.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.ModelAnalysis/TroitskyToolbox.ModelAnalysis.csproj"
               },
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Storage\\TroitskyToolbox.Storage.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Storage/TroitskyToolbox.Storage.csproj"
               },
-              "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\TroitskyToolbox.Web.csproj": {
-                "projectPath": "C:\\Users\\cherm\\capstone\\Troitsky-Toolbox\\src\\TroitskyToolbox.Web\\TroitskyToolbox.Web.csproj"
+              "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/TroitskyToolbox.Web.csproj": {
+                "projectPath": "/Users/mason/Capstone/Troitsky-Toolbox/src/TroitskyToolbox.Web/TroitskyToolbox.Web.csproj"
               }
             }
           }
@@ -1240,7 +1216,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -1280,7 +1256,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.403/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

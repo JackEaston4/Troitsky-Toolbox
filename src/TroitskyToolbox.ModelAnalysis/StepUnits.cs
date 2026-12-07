@@ -112,7 +112,8 @@ public static class StepUnits
     /// <summary>Returns the dimension of a unit and its size in base units (mm for length, g for mass).</summary>
     private static Tuple<Dim, double> Resolve(StepDocument doc, StepEntity? unit, int depth)
     {
-        if (unit is null || depth > 8) return new Tuple<Dim, double>(Dim.Other, 1);
+        int MaxUnitResolutionDepth = 8;
+        if (unit is null || depth > MaxUnitResolutionDepth) return new Tuple<Dim, double>(Dim.Other, 1);
 
         if (unit.Part("SI_UNIT") is { } si)
         {
