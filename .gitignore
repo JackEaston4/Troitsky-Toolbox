@@ -285,3 +285,7 @@ TSWLatexianTemp*
 __pycache__/
 *.pyc
 src/sample_step_files
+
+## .NET build output (any project)
+bin/
+obj/
