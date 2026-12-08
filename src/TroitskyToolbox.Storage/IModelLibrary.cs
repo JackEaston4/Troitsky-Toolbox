@@ -2,7 +2,8 @@ namespace TroitskyToolbox.Storage;
 
 /// <summary>
 /// M8 Model Library module: stores validated STEP models for the explorer and viewer (FR-KR-1, FR-KR-2).
-/// One instance backs the whole app (DI singleton).
+/// One instance backs the whole app (DI singleton), so implementations must be thread-safe:
+/// it is called from many requests at once.
 /// </summary>
 public interface IModelLibrary
 {

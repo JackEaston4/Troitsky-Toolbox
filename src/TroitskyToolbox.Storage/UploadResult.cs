@@ -1,4 +1,4 @@
-﻿using TroitskyToolbox.ModelAnalysis;
+using TroitskyToolbox.ModelAnalysis;
 
 namespace TroitskyToolbox.Storage;
 
