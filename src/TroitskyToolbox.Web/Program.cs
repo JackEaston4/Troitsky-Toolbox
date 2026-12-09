@@ -49,7 +49,7 @@ ILogger logger = app.Services.GetRequiredService<ILogger<Program>>();
 
 RefreshResult startupRefresh = await modelLibrary.InitializeAsync();
 
-/*logger.LogInformation(
+logger.LogInformation(
     "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}",
     startupRefresh.Added,
     startupRefresh.AlreadyStored,
@@ -61,7 +61,7 @@ foreach (RefreshFailure failure in startupRefresh.Failed)
         "Sample file '{FileName}' failed to import: {Message}",
         failure.FileName,
         failure.Message);
-}*/
+}
 
 if (!app.Environment.IsDevelopment())
 {
