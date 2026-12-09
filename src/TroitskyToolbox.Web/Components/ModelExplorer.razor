@@ -101,7 +101,7 @@
     private string? _refreshStatus;
     private List<RefreshFailure>? _refreshFailures;
 
-    protected override async Task OnInitializedAsync() => await Refresh();
+    protected override void OnInitialized() => LoadModels();
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -110,11 +110,8 @@
         _self = DotNetObjectReference.Create(this);
     }
 
-    private async Task Refresh()
-    {
-        // IModelLibrary.ListModelsAsync already sorts A–Z, case-insensitive.
-        _models = (await Library.ListModelsAsync()).ToList();
-    }
+    // IModelLibrary.ListModels already sorts A–Z, case-insensitive.
+    private void LoadModels() => _models = Library.ListModels().ToList();
 
     private async Task Select(StoredModel model) => await OnSelect.InvokeAsync(model);
 
@@ -135,7 +132,7 @@
         try
         {
             RefreshResult result = await Library.RefreshAsync();
-            await Refresh();
+            LoadModels();
             _refreshStatus = result.Added > 0
                 ? $"Added {result.Added} file{(result.Added == 1 ? "" : "s")}."
                 : "No new files.";
@@ -201,7 +198,7 @@
             return;
         }
 
-        await Refresh();
+        LoadModels();
         var model = result.Id is { } id ? _models.FirstOrDefault(m => m.Id == id) : null;
         _alreadyStoredNote = result.AlreadyStored == true ? "Already stored." : null;
         if (model is not null) await Select(model);
