@@ -28,7 +28,10 @@ public sealed record ViewerInteropResult(
     /// <summary>Null means "ignore this result" (a newer load superseded it).</summary>
     public ViewerResult? ToViewerResult()
     {
-        if (Aborted == true) return null;
+        if (Aborted == true)
+        {
+            return null;
+        }
 
         if (!Ok)
         {

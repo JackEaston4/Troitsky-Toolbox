@@ -43,12 +43,10 @@ WebApplication app = builder.Build();
 // Fill the library from the sample folder, since nothing is kept between runs.
 RefreshResult startupRefresh = await app.Services.GetRequiredService<IModelLibrary>().RefreshAsync();
 ILogger<Program> startupLogger = app.Services.GetRequiredService<ILogger<Program>>();
-startupLogger.LogInformation(
-    "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}",
-    startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
+startupLogger.SampleSyncCompleted(startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
 foreach (RefreshFailure failure in startupRefresh.Failed)
 {
-    startupLogger.LogWarning("Sample file '{FileName}' failed to import: {Message}", failure.FileName, failure.Message);
+    startupLogger.SampleImportFailed(failure.FileName, failure.Message);
 }
 
 if (!app.Environment.IsDevelopment())

@@ -36,7 +36,10 @@ public static class ModelEndpoints
         api.MapGet("/models/{id:guid}/content", (Guid id, int? download, IModelLibrary library) =>
         {
             StoredModel? model = library.GetModel(id);
-            if (model is null) return Results.NotFound();
+            if (model is null)
+            {
+                return Results.NotFound();
+            }
 
             return download == 1
                 ? Results.File(model.Content, StepContentType, model.FileName)
