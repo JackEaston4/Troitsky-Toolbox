@@ -4,7 +4,7 @@ using TroitskyToolbox.Web;
 using TroitskyToolbox.Web.Components;
 using TroitskyToolbox.Web.Endpoints;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
@@ -15,7 +15,7 @@ builder.Services.AddOptions<ModelAnalysisOptions>()
     .Bind(modelSection)
     .ValidateDataAnnotations()
     .ValidateOnStart();
-var modelOptions = modelSection.Get<ModelAnalysisOptions>() ?? new ModelAnalysisOptions();
+ModelAnalysisOptions modelOptions = modelSection.Get<ModelAnalysisOptions>() ?? new ModelAnalysisOptions();
 builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = checked(modelOptions.MaxUploadBytes + 1024));
 
 // M18 STEP parsing, M7 model import validation (FR-MA-1, NFR-MA-1).
@@ -43,12 +43,10 @@ WebApplication app = builder.Build();
 // Fill the library from the sample folder, since nothing is kept between runs.
 RefreshResult startupRefresh = await app.Services.GetRequiredService<IModelLibrary>().RefreshAsync();
 ILogger<Program> startupLogger = app.Services.GetRequiredService<ILogger<Program>>();
-startupLogger.LogInformation(
-    "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}",
-    startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
+startupLogger.SampleSyncCompleted(startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
 foreach (RefreshFailure failure in startupRefresh.Failed)
 {
-    startupLogger.LogWarning("Sample file '{FileName}' failed to import: {Message}", failure.FileName, failure.Message);
+    startupLogger.SampleImportFailed(failure.FileName, failure.Message);
 }
 
 if (!app.Environment.IsDevelopment())
@@ -67,3 +65,14 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 app.Run();
+
+/// <summary>Startup log messages, source-generated with [LoggerMessage] (required by CA1848/CA1873).</summary>
+internal static partial class StartupLog
+{
+    [LoggerMessage(Level = LogLevel.Information,
+        Message = "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}")]
+    public static partial void SampleSyncCompleted(this ILogger logger, int added, int alreadyStored, int failedCount);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Sample file '{FileName}' failed to import: {Message}")]
+    public static partial void SampleImportFailed(this ILogger logger, string fileName, string message);
+}

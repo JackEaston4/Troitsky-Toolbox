@@ -26,6 +26,7 @@ export function measure(meshes) {
         const idx = mesh.index.array;
         vertices += p.length / 3;
 
+        // Normalize each mesh attribute
         for (let i = 0; i < p.length; i += 3) {
             for (let k = 0; k < 3; k++) {
                 const v = p[i + k];
@@ -35,6 +36,7 @@ export function measure(meshes) {
         }
 
         for (let t = 0; t < idx.length; t += 3) {
+            // Use individual values for later brevity
             const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
             const ax = p[a], ay = p[a + 1], az = p[a + 2];
             const bx = p[b], by = p[b + 1], bz = p[b + 2];
@@ -88,6 +90,7 @@ function isClosed(meshes, size) {
     const q = 1e6 / diag; // weld tolerance: one millionth of the model diagonal
     const ids = new Map();
     const edges = new Map();
+    // Get first three elements of the position, multiplied by the weld tolerance
     const key = (p, i) => `${Math.round(p[i] * q)},${Math.round(p[i + 1] * q)},${Math.round(p[i + 2] * q)}`;
 
     for (const mesh of meshes) {
@@ -96,6 +99,7 @@ function isClosed(meshes, size) {
         for (let i = 0; i < p.length; i += 3) {
             const k = key(p, i);
             let id = ids.get(k);
+            // If id unknown, assign one (ascending order)
             if (id === undefined) { id = ids.size; ids.set(k, id); }
             local[i / 3] = id;
         }
@@ -105,7 +109,8 @@ function isClosed(meshes, size) {
             for (let e = 0; e < 3; e++) {
                 const u = tri[e], v = tri[(e + 1) % 3];
                 if (u === v) continue; // degenerate sliver
-                const ek = u < v ? u * 0x100000000 + v : v * 0x100000000 + u;
+                const lesserMult = 0x100000000;
+                const ek = u < v ? u * lesserMult + v : v * lesserMult + u;
                 edges.set(ek, (edges.get(ek) ?? 0) + 1);
             }
         }

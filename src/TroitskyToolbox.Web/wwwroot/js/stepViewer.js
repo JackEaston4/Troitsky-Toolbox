@@ -150,6 +150,7 @@ export function init(host, dotnet) {
     loadOcct().catch(() => { });
 }
 
+// Cleanup the host when leaving program
 export function dispose(host) {
     viewers.get(host)?.dispose();
     viewers.delete(host);
@@ -230,6 +231,7 @@ export function clear(host) {
     clearModel(v);
 }
 
+// Set the view. Include the views bounds, edges and grid if defined
 export function setView(host, opts) {
     const v = viewers.get(host);
     if (!v?.model) return;
@@ -256,6 +258,7 @@ export function snapView(host, axis) {
     animateCamera(v, targetPos, center, targetUp);
 }
 
+// Request the next frame in the camera
 function animateCamera(v, targetPos, targetTarget, targetUp) {
     if (v.snapAnim) cancelAnimationFrame(v.snapAnim.frameId);
 
@@ -288,6 +291,7 @@ const nextFrame = () => new Promise(r => requestAnimationFrame(() => setTimeout(
 
 function clearModel(v) {
     if (!v.model) return;
+    // Remove the model from the view
     v.scene.remove(v.model.root);
     v.model.root.traverse(o => {
         o.geometry?.dispose();
@@ -296,6 +300,7 @@ function clearModel(v) {
     v.model = null;
 }
 
+// Shows the rendered CAD model
 function showModel(v, meshes, m) {
     clearModel(v);
     const root = new THREE.Group();
@@ -304,6 +309,7 @@ function showModel(v, meshes, m) {
     for (const mesh of meshes) {
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.Float32BufferAttribute(mesh.attributes.position.array, 3));
+        // Use vertex normals if provided, otherwise calculate it
         if (mesh.attributes.normal) g.setAttribute('normal', new THREE.Float32BufferAttribute(mesh.attributes.normal.array, 3));
         else g.computeVertexNormals();
         g.setIndex(mesh.index.array);
@@ -323,6 +329,7 @@ function showModel(v, meshes, m) {
         root.add(e);
     }
 
+    // Create box, bounds
     const box = new THREE.Box3(new THREE.Vector3(...m.min), new THREE.Vector3(...m.max));
     const bounds = new THREE.Box3Helper(box, 0xd9480f);
     root.add(bounds);
@@ -337,6 +344,7 @@ function showModel(v, meshes, m) {
     root.add(grid);
     // (No AxesHelper here any more — the labelled bottom-left indicator replaces it.)
 
+    // Add the root and model to the view. Render it
     v.scene.add(root);
     v.model = { root, bounds, edges, grid, box, gridCellMm: cell };
     frame(v);
@@ -422,6 +430,7 @@ function buildViewCube(host, onSnap) {
     let hovered = null;
     let pointerClient = null; // last client position over the cube, re-tested each frame as the cube turns
 
+    // Get the face the mouse is at
     const faceAt = (clientX, clientY) => {
         const r = canvas.getBoundingClientRect();
         pointer.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
@@ -430,6 +439,7 @@ function buildViewCube(host, onSnap) {
         return hit ? hit.object.userData.face : null;
     };
 
+    // Alter css when hover
     const setHovered = face => {
         if (face === hovered) return;
         if (hovered) byFace[hovered].material.map = byFace[hovered].texNormal;
@@ -443,14 +453,17 @@ function buildViewCube(host, onSnap) {
         canvas.style.cursor = face ? 'pointer' : 'default';
     };
 
+    // Hover over face if selected
     const onMove = e => {
         pointerClient = [e.clientX, e.clientY];
         setHovered(faceAt(e.clientX, e.clientY));
     };
+    // Stop hovering over any face if mouse leaves
     const onLeave = () => {
         pointerClient = null;
         setHovered(null);
     };
+
     // A press that moves (a drag over the cube) is not a click, so it never snaps the view.
     let pressAt = null;
     const onDown = e => { pressAt = [e.clientX, e.clientY]; };
@@ -513,6 +526,7 @@ function makeCubeFaceTexture(text, background, foreground) {
     ctx.font = 'bold 112px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    // Centre text
     ctx.fillText(text, size / 2, size / 2 + 6);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -521,6 +535,7 @@ function makeCubeFaceTexture(text, background, foreground) {
 
 // ---- Bottom-left labelled X/Y/Z axis indicator -----------------------------
 
+// Three directions. Colours are red, green, blue although a bit lighter than pure
 const AXIS_SPEC = [
     { dir: [1, 0, 0], color: 0xe03131, label: 'X' },
     { dir: [0, 1, 0], color: 0x2f9e44, label: 'Y' },

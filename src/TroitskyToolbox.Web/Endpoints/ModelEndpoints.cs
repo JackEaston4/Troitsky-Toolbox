@@ -36,7 +36,10 @@ public static class ModelEndpoints
         api.MapGet("/models/{id:guid}/content", (Guid id, int? download, IModelLibrary library) =>
         {
             StoredModel? model = library.GetModel(id);
-            if (model is null) return Results.NotFound();
+            if (model is null)
+            {
+                return Results.NotFound();
+            }
 
             return download == 1
                 ? Results.File(model.Content, StepContentType, model.FileName)
@@ -44,6 +47,7 @@ public static class ModelEndpoints
         });
     }
 
+    // Convert file to JSON
     private static object ToJson(StoredModel m, bool? alreadyStored = null) => alreadyStored is null
         ? new { id = m.Id, fileName = m.FileName, sizeBytes = m.SizeBytes, uploadedAt = m.UploadedAt }
         : new { id = m.Id, fileName = m.FileName, sizeBytes = m.SizeBytes, uploadedAt = m.UploadedAt, alreadyStored = alreadyStored.Value };
