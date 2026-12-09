@@ -19,16 +19,16 @@ click **Upload File** to add a `.stp`/`.step` file, or click an existing row to 
 
 ## Where files are stored
 
-Uploads are validated, then written under `App_Data/models/` relative to the content root:
-each model is `<guid>.step`, and `App_Data/models/index.json` holds one JSON record per model
-(file name, size, SHA-256, upload time, and the parsed `StepInspection` metadata). `App_Data/`
-is gitignored (`src/.gitignore`).
+Storage is **in memory only** for the POC (persistence is out of scope). Uploads are validated,
+then kept in the running app as one `StoredModel` record each (file bytes, file name, SHA-256,
+upload time, and the parsed `StepInspection` metadata). Nothing is written to disk, so
+uploaded models are gone when the app stops.
 
 On every start, every `.stp`/`.step` file in `sample_step_files/` that isn't already stored
 (by SHA-256) is synced into storage automatically, so the list is never empty and new sample
 files show up without a manual upload. The **refresh** icon button next to Upload in the
-explorer header reruns the same sync on demand. **To reset the library**, stop the app and
-delete `TroitskyToolbox.Web/App_Data/`; it is recreated (and reseeded) on the next run.
+explorer header reruns the same sync on demand. **To reset the library**, restart the app.
+`sample_step_files/` is gitignored, so each machine needs its own sample files.
 
 ## Folders
 
@@ -36,7 +36,7 @@ delete `TroitskyToolbox.Web/App_Data/`; it is recreated (and reseeded) on the ne
 |---|---|
 | [TroitskyToolbox.slnx](TroitskyToolbox.slnx) | Solution file: `ModelAnalysis`, `Storage`, `Web` |
 | [TroitskyToolbox.ModelAnalysis/](TroitskyToolbox.ModelAnalysis/) | Server-side STEP module, no web or storage dependencies. `StepParser.cs` reads ISO 10303-21 files. `StepTypes.cs` defines `StepInspection`/`StepError`. `IModelImport`/`ModelImport.cs` (**M7**): extension, size-limit and timeout checks and the member-facing rejection message. `IStepParser`/`StepParserService.cs` (**M18**): header check, parse, geometry check, and metadata (product name, units, density, face/solid counts). `StepUnits.cs` resolves units and stored material density. |
-| [TroitskyToolbox.Storage/](TroitskyToolbox.Storage/) | New project. `StoredModel.cs`: the stored-model record and `UploadResult`. `RefreshResult.cs`: the `RefreshResult`/`RefreshFailure` records returned by the sample-folder sync. `IModelLibrary`/`ModelLibrary.cs` (**M8**): list/get/upload/open, `RefreshAsync` syncing the sample folder (run at startup and on demand), duplicate-by-hash detection. `IPersistence`/`FilePersistence.cs` (**M16**): the `<guid>.step` files + `index.json`, written through a temp file + atomic rename behind one `SemaphoreSlim`. |
+| [TroitskyToolbox.Storage/](TroitskyToolbox.Storage/) | In-memory model library (**M8**). `IModelLibrary`/`ModelLibrary.cs`: list, get, upload (validate through M7, skip duplicates by SHA-256) and `RefreshAsync`, which imports the sample folder at startup and on demand. `StoredModel.cs`: one stored model, including its file bytes. `UploadResult.cs`: an upload's outcome (`Success`/`Failure`). `RefreshResult.cs`/`RefreshFailure.cs`: the sample import's totals and failed files. |
 | [TroitskyToolbox.Web/](TroitskyToolbox.Web/) | Blazor Web App (interactive server) (**M2**) |
 | `TroitskyToolbox.Web/Endpoints/ModelEndpoints.cs` | `POST /api/models`, `GET /api/models`, `GET /api/models/{id}/content` |
 | `TroitskyToolbox.Web/Components/Pages/ModelViewer.razor` | The page at `/`; holds only the selected model id and the latest viewer result |
@@ -60,11 +60,10 @@ delete `TroitskyToolbox.Web/App_Data/`; it is recreated (and reseeded) on the ne
 ## How a model is uploaded and loaded
 
 1. The browser streams the chosen file to `POST /api/models?name=...` with `modelUpload.js`
-   (XHR, for upload progress). The server streams it to a temp file while hashing SHA-256,
-   validates it through `IModelImport`/`IStepParser` **before** committing it, and moves it
-   into `App_Data/models/` only if it passes. A file whose hash already matches a stored model
-   is reported as already stored rather than written twice. Rejected files get a message
-   explaining why.
+   (XHR, for upload progress). The server reads it into memory, validates it through
+   `IModelImport`/`IStepParser` **before** storing it, and adds it to the library only if it
+   passes. A file whose SHA-256 already matches a stored model is reported as already stored
+   rather than stored twice. Rejected files get a message explaining why.
 2. `ModelExplorer` reloads the list from `IModelLibrary` (called directly — the page is
    interactive-server, so only file bytes cross HTTP, never the Blazor circuit) and selects the
    new file.
@@ -85,10 +84,9 @@ In the `ModelAnalysis` section of `appsettings.json`:
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `MaxUploadBytes` | 50 MB (52428800) | Upload size cap, enforced by Kestrel and again while streaming the body |
+| `MaxUploadBytes` | 50 MB (52428800) | Upload size cap, enforced by Kestrel and again by `ModelImport` |
 | `TimeoutSeconds` | 120 | Processing timeout before a 408 (SR-MA-3's `MA_TIMEOUT`) |
-| `SampleFolder` | `../sample_step_files` | Seeded into storage on first run if the library is empty |
-| `StorageRoot` | `App_Data/models` | Where `<guid>.step` files and `index.json` live, relative to the content root |
+| `SampleFolder` | `../sample_step_files` | Imported into the library on every start and by the refresh button |
 
 ## Viewer controls
 
@@ -119,8 +117,9 @@ the current orientation is always clear.
   upgrade path is a streaming/SAX-style STEP parser on the server and/or converting to a mesh
   server-side instead of re-parsing the whole file in the browser.
 - **Deliberate deviations from MG/MIS, for the POC only:**
-  - Storage (M16) is plain files (`<guid>.step`) plus a JSON index, not SQL Server (SRS P.5).
-    It sits behind `IPersistence`, so swapping in a database later means replacing one class.
+  - No persistence (M16): models are kept in memory, not in SQL Server (SRS P.5), and are lost
+    on restart. Storage sits behind `IModelLibrary`, so a database-backed version can replace
+    `ModelLibrary` later.
   - Measurements (dimensions, volume, surface area) are computed in the browser from the
     tessellated mesh, not extracted server-side by M7/M18 as the MG describes.
   - No Broker (M3), no Search (M17), no Authorization (M4)/login/roles/teams: uploads are not
