@@ -284,7 +284,8 @@ TSWLatexianTemp*
 ## Python bytecode from the build scripts
 __pycache__/
 *.pyc
-src/sample_step_files
+src/sample_step_files/*
+!src/sample_step_files/.gitkeep
 
 ## .NET build output (any project)
 bin/

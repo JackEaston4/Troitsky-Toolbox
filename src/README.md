@@ -9,6 +9,10 @@ bridge model, showing it in 3D in the browser, and extracting basic measurements
 
 Requires the .NET 10 SDK.
 
+Optional: copy some `.stp`/`.step` files into `src/sample_step_files/` so the model list isn't
+empty on start. The folder comes with the repo, but its contents are gitignored, so sample
+files stay on your machine.
+
 ```sh
 cd src
 dotnet run --project TroitskyToolbox.Web --launch-profile http
@@ -25,10 +29,10 @@ upload time, and the parsed `StepInspection` metadata). Nothing is written to di
 uploaded models are gone when the app stops.
 
 On every start, every `.stp`/`.step` file in `sample_step_files/` that isn't already stored
-(by SHA-256) is synced into storage automatically, so the list is never empty and new sample
-files show up without a manual upload. The **refresh** icon button next to Upload in the
-explorer header reruns the same sync on demand. **To reset the library**, restart the app.
-`sample_step_files/` is gitignored, so each machine needs its own sample files.
+(by SHA-256) is synced into storage automatically, so sample files show up without a manual
+upload. The **refresh** icon button next to Upload in the explorer header reruns the same sync
+on demand. **To reset the library**, restart the app. Everything in `sample_step_files/` except
+`.gitkeep` is gitignored, so each machine needs its own sample files.
 
 ## Folders
 
@@ -47,7 +51,7 @@ explorer header reruns the same sync on demand. **To reset the library**, restar
 | `TroitskyToolbox.Web/wwwroot/js/stepMeasure.js` | Mesh measurements: bounding box, volume, surface area, centroid, closed check |
 | `TroitskyToolbox.Web/wwwroot/js/modelUpload.js` | XHR upload with progress, used by `ModelExplorer.razor` (**#353**) |
 | `TroitskyToolbox.Web/wwwroot/lib/` | Vendored, pinned libraries: occt-import-js 0.0.23 (LGPL-2.1) and three.js 0.170.0 (MIT) |
-| [sample_step_files/](sample_step_files/) | Sample models synced into storage on every start and via the explorer's refresh button |
+| [sample_step_files/](sample_step_files/) | Drop sample models here (contents gitignored; only `.gitkeep` is committed). Synced into storage on every start and via the explorer's refresh button |
 
 ## HTTP API
 
