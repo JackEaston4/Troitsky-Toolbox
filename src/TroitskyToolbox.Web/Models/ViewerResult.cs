@@ -25,13 +25,22 @@ public sealed record ViewerInteropResult(
     /// <summary>Null means "ignore this result" (a newer load superseded it).</summary>
     public ViewerResult? ToViewerResult()
     {
-        if (Aborted == true) return null;
+        if (Aborted == true)
+        {
+            return null;
+        }
 
         if (!Ok)
+        {
             return new ViewerResult.Failure(string.IsNullOrWhiteSpace(Error) ? "The model could not be loaded." : Error);
+        }
+            
 
         if (Measurements is null)
+        {
             return new ViewerResult.Failure("The viewer returned an incomplete result.");
+        }
+            
 
         return new ViewerResult.Success(Measurements, Timings);
     }
