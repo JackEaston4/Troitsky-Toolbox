@@ -10,10 +10,9 @@ public interface IModelImport
 {
     /// <summary>
     /// Validates <paramref name="content"/> as a STEP file named <paramref name="fileName"/>.
-    /// Rejects files over <paramref name="maxBytes"/> or whose extension is not .stp/.step
-    /// (case-insensitive) without parsing them, then hands off to the STEP parser under a
-    /// <paramref name="timeout"/> watchdog.
+    /// Rejects files over the size limit or whose extension is not .stp/.step (case-insensitive)
+    /// without parsing them, then hands off to the STEP parser under the timeout watchdog.
+    /// The size limit and timeout are set when the implementation is constructed.
     /// </summary>
-    Task<StepInspectionResult> ValidateAsync(
-        byte[] content, string fileName, long maxBytes, TimeSpan timeout, CancellationToken ct = default);
+    Task<StepInspectionResult> ValidateAsync(byte[] content, string fileName, CancellationToken ct = default);
 }

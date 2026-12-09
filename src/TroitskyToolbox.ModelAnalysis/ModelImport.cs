@@ -2,15 +2,18 @@ namespace TroitskyToolbox.ModelAnalysis;
 
 
 /// <inheritdoc cref="IModelImport"/>
-public sealed class ModelImport(IStepParser parser) : IModelImport
+/// <param name="parser">The M18 STEP parser.</param>
+/// <param name="maxBytes">Largest accepted file, in bytes.</param>
+/// <param name="timeout">How long parsing may run before it is stopped (MA_TIMEOUT, SR-MA-3).</param>
+public sealed class ModelImport(IStepParser parser, long maxBytes, TimeSpan timeout) : IModelImport
 {
+    /// <summary>Accepted file extensions, lower-case.</summary>
+    public static readonly IReadOnlyList<string> AllowedExtensions = [".stp", ".step"];
 
-    private static readonly string[] AllowedExtensions = [".stp", ".step"];
-    // Use decimal MB, MiB is 2^20 B / MiB
-    private static int BytesPerMegabyte = 1_000_000;
+    /// <summary>Binary MB (2^20 bytes), matching the limit shown by the upload page.</summary>
+    public const int BytesPerMegabyte = 1_048_576;
 
-    public async Task<StepInspectionResult> ValidateAsync(
-        byte[] content, string fileName, long maxBytes, TimeSpan timeout, CancellationToken ct = default)
+    public async Task<StepInspectionResult> ValidateAsync(byte[] content, string fileName, CancellationToken ct = default)
     {
         var ext = Path.GetExtension(fileName).ToLowerInvariant();
         if (!AllowedExtensions.Contains(ext))
@@ -18,7 +21,6 @@ public sealed class ModelImport(IStepParser parser) : IModelImport
                 $"'{fileName}' is not a STEP file. Only .stp and .step files are accepted.");
 
         if (content.LongLength > maxBytes)
-
             return Fail(StepErrorKind.TooLarge,
                 $"'{fileName}' is larger than the {maxBytes / BytesPerMegabyte} MB limit.");
 
