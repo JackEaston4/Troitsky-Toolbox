@@ -6,6 +6,8 @@ namespace TroitskyToolbox.Web.Models;
 /// The server already validated the file on upload (M7/M18), so this only carries the mesh
 /// measurements and timings from stepViewer.js — no <c>StepInspection</c> here; that comes
 /// from the selected <c>StoredModel.Inspection</c> (M8) instead.</summary>
+
+// Strict 
 public abstract record ViewerResult
 {
     private protected ViewerResult() { }
@@ -19,12 +21,7 @@ public abstract record ViewerResult
 /// using it in the UI. A superseded (aborted) load normalizes to <c>null</c> — the caller must
 /// ignore it rather than clearing whatever is currently shown (see stepViewer.js header comment).</summary>
 public sealed record ViewerInteropResult(
-    bool Ok,
-    bool? Aborted,
-    string? Error,
-    MeshMeasurements? Measurements,
-    LoadTimings? Timings)
-{
+    bool Ok, bool? Aborted, string? Error, MeshMeasurements? Measurements, LoadTimings? Timings) {
     /// <summary>Null means "ignore this result" (a newer load superseded it).</summary>
     public ViewerResult? ToViewerResult()
     {

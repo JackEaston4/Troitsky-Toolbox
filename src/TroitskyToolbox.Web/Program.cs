@@ -6,15 +6,11 @@ using TroitskyToolbox.Web.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents()
-    .AddCircuitOptions(o => o.JSInteropDefaultCallTimeout = TimeSpan.FromMinutes(3));
+builder.Services.AddRazorComponents().AddInteractiveServerComponents().AddCircuitOptions(o => o.JSInteropDefaultCallTimeout = TimeSpan.FromMinutes(3));
 
 IConfigurationSection modelSection = builder.Configuration.GetSection(ModelAnalysisOptions.Section);
-builder.Services.AddOptions<ModelAnalysisOptions>()
-    .Bind(modelSection)
-    .ValidateDataAnnotations()
-    .ValidateOnStart();
+
+builder.Services.AddOptions<ModelAnalysisOptions>() .Bind(modelSection).ValidateDataAnnotations().ValidateOnStart();
 var modelOptions = modelSection.Get<ModelAnalysisOptions>() ?? new ModelAnalysisOptions();
 builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = checked(modelOptions.MaxUploadBytes + 1024));
 
@@ -49,9 +45,9 @@ WebApplication app = builder.Build();
 // Loads index.json, then syncs any new sample-folder files in every time (FR-MA-4 partial).
 RefreshResult startupRefresh = await app.Services.GetRequiredService<ModelLibrary>().InitializeAsync();
 ILogger<Program> startupLogger = app.Services.GetRequiredService<ILogger<Program>>();
-startupLogger.LogInformation(
-    "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}",
-    startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
+
+startupLogger.LogInformation("Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}", startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
+
 foreach (RefreshFailure failure in startupRefresh.Failed)
 {
     startupLogger.LogWarning("Sample file '{FileName}' failed to import: {Message}", failure.FileName, failure.Message);
