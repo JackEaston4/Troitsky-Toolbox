@@ -17,29 +17,23 @@ builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = checked(mode
 
 // M18 STEP parsing, M7 model import validation (FR-MA-1, NFR-MA-1).
 builder.Services.AddSingleton<IStepParser, StepParserService>();
-builder.Services.AddSingleton<IModelImport, ModelImport>();
-
-// M16 persistence + M8 model library (FR-KR-1, FR-KR-2, FR-MA-4 partial).
-builder.Services.AddSingleton<IPersistence>(sp =>
+builder.Services.AddSingleton<IModelImport>(sp =>
 {
-    IWebHostEnvironment env = sp.GetRequiredService<IWebHostEnvironment>();
     ModelAnalysisOptions opts = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ModelAnalysisOptions>>().Value;
-    string root = Path.GetFullPath(Path.Combine(env.ContentRootPath, opts.StorageRoot));
-    return new FilePersistence(root);
+    return new ModelImport(
+        sp.GetRequiredService<IStepParser>(),
+        opts.MaxUploadBytes,
+        TimeSpan.FromSeconds(opts.TimeoutSeconds));
 });
-builder.Services.AddSingleton(sp =>
+
+// M8 model library, in memory only for the POC (FR-KR-1, FR-KR-2).
+builder.Services.AddSingleton<IModelLibrary>(sp =>
 {
     IWebHostEnvironment env = sp.GetRequiredService<IWebHostEnvironment>();
     ModelAnalysisOptions opts = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<ModelAnalysisOptions>>().Value;
     string sampleFolder = Path.GetFullPath(Path.Combine(env.ContentRootPath, opts.SampleFolder));
-    return new ModelLibrary(
-        sp.GetRequiredService<IPersistence>(),
-        sp.GetRequiredService<IModelImport>(),
-        opts.MaxUploadBytes,
-        TimeSpan.FromSeconds(opts.TimeoutSeconds),
-        sampleFolder);
+    return new ModelLibrary(sp.GetRequiredService<IModelImport>(), sampleFolder);
 });
-builder.Services.AddSingleton<IModelLibrary>(sp => sp.GetRequiredService<ModelLibrary>());
 
 WebApplication app = builder.Build();
 

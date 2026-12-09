@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Options;
 using TroitskyToolbox.ModelAnalysis;
 using TroitskyToolbox.Storage;
 
@@ -11,10 +10,10 @@ public static class ModelEndpoints
     {
         RouteGroupBuilder api = app.MapGroup("/api");
 
-        // Upload + validate (M7/M18) + store (M8/M16). Raw body avoids the antiforgery
+        // Upload + validate (M7/M18) + store (M8). Raw body avoids the antiforgery
         // requirement .NET 8+ puts on IFormFile endpoints. FR-MA-1, NFR-MA-1, SR-MA-3.
-        api.MapPost("/models", async (HttpRequest request, string name, IModelLibrary library,
-            IOptions<ModelAnalysisOptions> options) =>
+        // Size limit: Kestrel rejects bodies far over it (Program.cs); ModelImport rejects the rest.
+        api.MapPost("/models", async (HttpRequest request, string name, IModelLibrary library) =>
         {
             ModelAnalysisOptions opts = options.Value;
             if (request.ContentLength is { } declaredLength && declaredLength > opts.MaxUploadBytes)
@@ -42,7 +41,7 @@ public static class ModelEndpoints
 
         // Bytes for the browser-side viewer (occt-import-js); ?download=1 adds an attachment
         // disposition with the original file name for the Download button. FR-KR-1.
-        api.MapGet("/models/{id:guid}/content", async (Guid id, int? download, IModelLibrary library) =>
+        api.MapGet("/models/{id:guid}/content", (Guid id, int? download, IModelLibrary library) =>
         {
             StoredModel? model = await library.GetModelAsync(id);
             if (model is null) { return Results.NotFound(); }
@@ -51,8 +50,8 @@ public static class ModelEndpoints
             if (stream is null) { return Results.NotFound(); }
 
             return download == 1
-                ? Results.File(stream, "application/step", model.FileName)
-                : Results.File(stream, "application/step");
+                ? Results.File(model.Content, StepContentType, model.FileName)
+                : Results.File(model.Content, StepContentType);
         });
     }
 
