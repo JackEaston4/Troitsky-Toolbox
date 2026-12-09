@@ -4,6 +4,7 @@ using TroitskyToolbox.Web;
 using TroitskyToolbox.Web.Components;
 using TroitskyToolbox.Web.Endpoints;
 
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents().AddCircuitOptions(o => o.JSInteropDefaultCallTimeout = TimeSpan.FromMinutes(3));
@@ -42,16 +43,25 @@ builder.Services.AddSingleton<IModelLibrary>(sp => sp.GetRequiredService<ModelLi
 
 WebApplication app = builder.Build();
 
-// Loads index.json, then syncs any new sample-folder files in every time (FR-MA-4 partial).
-RefreshResult startupRefresh = await app.Services.GetRequiredService<ModelLibrary>().InitializeAsync();
-ILogger<Program> startupLogger = app.Services.GetRequiredService<ILogger<Program>>();
+// Loads index.json and syncs new sample-folder files on every startup (FR-MA-4 partial).
+ModelLibrary modelLibrary = app.Services.GetRequiredService<ModelLibrary>();
+ILogger logger = app.Services.GetRequiredService<ILogger<Program>>();
 
-startupLogger.LogInformation("Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}", startupRefresh.Added, startupRefresh.AlreadyStored, startupRefresh.Failed.Count);
+RefreshResult startupRefresh = await modelLibrary.InitializeAsync();
+
+/*logger.LogInformation(
+    "Sample folder sync at startup: added {Added}, already stored {AlreadyStored}, failed {FailedCount}",
+    startupRefresh.Added,
+    startupRefresh.AlreadyStored,
+    startupRefresh.Failed.Count);
 
 foreach (RefreshFailure failure in startupRefresh.Failed)
 {
-    startupLogger.LogWarning("Sample file '{FileName}' failed to import: {Message}", failure.FileName, failure.Message);
-}
+    logger.LogWarning(
+        "Sample file '{FileName}' failed to import: {Message}",
+        failure.FileName,
+        failure.Message);
+}*/
 
 if (!app.Environment.IsDevelopment())
 {
