@@ -7,4 +7,10 @@ public class SampleTest
     {
         Assert.True(true);
     }
+
+    [Fact]
+    public void AssertDoubleTwo()
+    {
+        Assert.Equal(2 + 2, 4);
+    }
 }

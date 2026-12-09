@@ -47,30 +47,6 @@ public sealed record ViewerInteropResult(
     }
 }
 
-/// <summary>Measurements of the tessellated model, in mm (see wwwroot/js/stepMeasure.js),
-/// plus the grid cell size stepViewer.js chose for the scene (SR-MA-2).</summary>
-// Vectors are [x, y, z]; Min/Max/Size are the bounding box. Volume and centroid are only
-// meaningful when Closed is true.
-public sealed record MeshMeasurements(
-    double[] Min,
-    double[] Max,
-    double[] Size,
-    double VolumeMm3,
-    double SurfaceAreaMm2,
-    double[] Centroid,
-    int Triangles,
-    int Vertices,
-    int Meshes,
-    bool Closed,
-    double GridCellMm);
 
-/// <summary>Timing breakdown for one <c>loadModel</c> call (NFR-MA-2). <c>KernelMs</c> is the
-/// time spent waiting for the occt WASM kernel on this call (0 once cached).</summary>
-// Stages in order: download, load kernel, tessellate, measure, render.
-public sealed record LoadTimings(
-    double DownloadMs,
-    double KernelMs,
-    double TessellateMs,
-    double MeasureMs,
-    double RenderMs,
-    double TotalMs);
+
+
